@@ -10,8 +10,15 @@ import plotly.express as px
 # ==========================
 
 def load_model():
-    with open("./saved_models/RandomForestRegressor.pkl", "rb") as f:
+    # Resolve path relative to this file so it works on Streamlit Cloud.
+    import os
+
+    model_path = os.path.join(
+        os.path.dirname(__file__), "saved_models", "RandomForestRegressor.pkl"
+    )
+    with open(model_path, "rb") as f:
         return pickle.load(f)
+
 
 
 def aqi_category(aqi: float) -> str:
